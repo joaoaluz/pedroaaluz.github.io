@@ -1,163 +1,270 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-
-  <script src="https://kit.fontawesome.com/1421c59711.js" crossorigin="anonymous"></script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="styles.css">
-  <title>Pedro Luz</title>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-  <link rel="shortcut icon" href="img/foto5.png">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Luz, desenvolvedor backend</title>
+<meta name="description" content="Pedro Luz, desenvolvedor backend em Node.js, TypeScript e AWS. Veja um sistema orientado a eventos funcionando, problemas resolvidos e um exemplo de código.">
+<link rel="canonical" href="https://pedroaaluz.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pedroaaluz.github.io/">
+<meta property="og:title" content="Pedro Luz, desenvolvedor backend">
+<meta property="og:description" content="Node.js, TypeScript e AWS. Um sistema orientado a eventos que você pode ver funcionando.">
+<meta property="og:image" content="https://pedroaaluz.github.io/img/previa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bfe3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#113240" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top fundo">
-        <a class="navbar-brand text-white" href="#">Pedro Luz</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-      
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-            <ul class="navbar-nav mr-auto">
+<header class="abertura">
+<nav class="menu miolo" aria-label="Seções">
+<a href="#casos">Casos</a><a href="#codigo">Código</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a>
+</nav>
+<div class="carta miolo">
+<div class="intro">
+<h1>Pedro Luz, desenvolvedor backend</h1>
+<p>Trabalho com Node.js, TypeScript e AWS desde 2021, em sistemas com muitos dados e muitas requisições.</p>
+<p>O mapa mostra como eu penso um sistema, com um pedido de açaí: cada ilha é um serviço e cada barco é uma mensagem.</p>
+</div>
+<div class="painel-rota">
+<button class="botao" id="enviar" type="button" hidden>Enviar um pedido</button>
+<label class="falha" id="opcao-falha" hidden><input type="checkbox" id="falhar"> Derrubar a entrega no caminho</label>
+<p class="agora" id="agora" role="status">O pedido sai do API Gateway e só termina quando estoque, nota fiscal e entrega respondem.</p>
+</div>
+<figure class="mapa">
+<svg id="mapa" role="img" aria-label="Mapa de um sistema orientado a eventos: API Gateway, Lambda, EventBridge, três setores com fila própria (estoque, nota fiscal e entrega), Step Functions e DynamoDB, ligados por uma rota."></svg>
+<figcaption>Exemplo inventado para esta página. Não representa o sistema de nenhuma empresa.</figcaption>
+</figure>
+<ol class="passos" id="passos">
+<li>O API Gateway recebe e responde na hora.</li>
+<li>Uma função Lambda valida e grava.</li>
+<li>O EventBridge avisa quem precisa saber.</li>
+<li>Cada setor lê a sua fila SQS.</li>
+<li>A Step Functions espera as três respostas.</li>
+<li>O resultado fica no DynamoDB.</li>
+</ol>
+</div>
+</header>
 
-                <li class="nav-item ">
-                    <a href="#projeto" class="nav-link text-white">Projetos</a>
-                </li>
+<main id="conteudo">
+<section class="faixa" id="casos" aria-labelledby="t-casos">
+<div class="miolo">
+<div class="topo"><h2 id="t-casos">Três problemas que ajudei a resolver</h2>
+<p class="apoio">O mapa é inventado. Estes são do trabalho, contados sem nomes nem detalhes internos.</p></div>
 
-                <li class="nav-item ">
-                    <a href="#sobre-mim" class="nav-link text-white">Sobre mim</a>
-                </li>
+<article class="caso">
+<div class="caso-texto">
+<h3>Três bancos viraram um, sem parar o sistema</h3>
+<p>Participei da unificação de serviços que guardavam dados em três bancos relacionais. Conduzi a mudança no banco e na aplicação, com proxies na frente, e quem usava o sistema não precisou mudar nada.</p>
+<p class="apoio">Bancos relacionais, Node.js e TypeScript.</p>
+</div>
+<div class="migracao" id="migracao" data-etapa="antes">
+<fieldset class="etapas"><legend class="so-leitor">Etapa da migração</legend>
+<label><input type="radio" name="etapa" value="antes" checked>Antes</label>
+<label><input type="radio" name="etapa" value="durante">Durante</label>
+<label><input type="radio" name="etapa" value="depois">Depois</label>
+</fieldset>
+<div class="desenho" aria-hidden="true">
+<div class="no"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h24v16H4zM11 27h10M16 22v5"/></svg><span>Quem usa</span></div><svg class="seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h18M15 3l5 5-5 5"/></svg>
+<div class="pilha">
+<div class="no antes"><div class="trio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v8H5zM5 18h22v8H5zM9 10h2M9 22h2"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v8H5zM5 18h22v8H5zM9 10h2M9 22h2"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v8H5zM5 18h22v8H5zM9 10h2M9 22h2"/></svg></div><span>Serviços separados</span></div>
+<div class="no durante"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v8H5zM5 18h22v8H5zM9 10h2M9 22h2"/></svg><span>Proxy na frente</span></div>
+<div class="no depois"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v8H5zM5 18h22v8H5zM9 10h2M9 22h2"/></svg><span>Serviço único</span></div>
+</div><svg class="seta" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h18M15 3l5 5-5 5"/></svg>
+<div class="pilha">
+<div class="no antes"><div class="trio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg></div><span>Três bancos</span></div>
+<div class="no durante"><div class="trio saindo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg></div><div class="nova"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg></div><span>Dados em mudança</span></div>
+<div class="no depois"><div class="nova"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8v16c0 5 22 5 22 0V8"/><ellipse cx="16" cy="8" rx="11" ry="4"/></svg></div><span>Base única</span></div>
+</div></div>
+<p class="legenda" id="legenda" role="status">Três serviços, três bancos, e o mesmo dado escrito de três jeitos.</p>
+</div>
+</article>
 
-                <li class="nav-item ">
-                    <a href="#contato" class="nav-link text-white">Contato</a>
-                </li>
+<div class="lado-a-lado">
+<article class="caso-texto">
+<h3>Duas integrações, uma base nova de usuários</h3>
+<p>Participei do planejamento e do desenvolvimento de duas integrações com parceiros que abriram o sistema para uma base nova.</p>
+<p class="numero">600 mil <span>novos usuários</span></p>
+</article>
+<article class="caso-texto">
+<h3>Um trabalho de dias passou a levar minutos</h3>
+<p>Criei um painel que reúne os dados e entrega o relatório com um clique. A primeira versão foi no QuickSight; a definitiva, uma aplicação própria em Node.js.</p>
+<dl class="tempo">
+<div><dt>Antes</dt><dd>dias</dd></div>
+<div><dt>Depois</dt><dd class="depois">minutos</dd></div>
+</dl>
+</article>
+</div>
+</div>
+</section>
 
-            </ul>
+<section class="faixa codigo" id="codigo" aria-labelledby="t-codigo">
+<div class="miolo">
+<div class="topo"><h2 id="t-codigo">A entrega do mapa, em código</h2>
+<p class="apoio">Exemplo escrito para esta página. É a parte que lê a fila, consulta o prazo e salva o resultado.</p></div>
+<div class="arquivos">
+<div class="abas" role="tablist" aria-label="Arquivos" hidden><button type="button" role="tab" id="aba-entrega" aria-controls="arq-entrega">entrega.ts</button><button type="button" role="tab" id="aba-repositorio" aria-controls="arq-repositorio">repositorio.ts</button><button type="button" role="tab" id="aba-teste" aria-controls="arq-teste">entrega.test.ts</button><button type="button" role="tab" id="aba-infra" aria-controls="arq-infra">serverless.yml</button></div>
+<div class="arquivo" role="tabpanel" id="arq-entrega" aria-labelledby="aba-entrega">
+<div class="nota"><h3>Uma falha não derruba o lote</h3><p class="apoio">A função recebe até dez mensagens de uma vez. Se uma falha, ela devolve só essa para a fila. As outras não são processadas de novo.</p></div>
+<pre tabindex="0" aria-label="entrega.ts"><code><span class="k">import</span> <span class="k">type</span> { SQSBatchResponse, SQSEvent } <span class="k">from</span> <span class="s">"aws-lambda"</span>;
+<span class="k">import</span> { consultarPrazo } <span class="k">from</span> <span class="s">"./transportadora"</span>;
+<span class="k">import</span> { salvarUmaVez } <span class="k">from</span> <span class="s">"./repositorio"</span>;
 
-        </div>
-    </nav>
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> handler(evento: SQSEvent): Promise&lt;SQSBatchResponse&gt; {
+  <span class="k">const</span> falhas: SQSBatchResponse[<span class="s">"batchItemFailures"</span>] = [];
 
-    <section class="jumbotron text-center" id="perfil">
-        <img src="img/foto1.png" class="foto-perfil">
-        <div class="container">
-            <h1 class="jumbotron-heading ">Pedro Luz</h1>
-            <p class="lead"> Web Developer - HTML - React JS - JavaScript</p>
+  <span class="k">for</span> (<span class="k">const</span> mensagem <span class="k">of</span> evento.Records) {
+    <span class="k">try</span> {
+      <span class="k">const</span> { pedidoId, cep } = JSON.parse(mensagem.body);
+      <span class="k">const</span> prazo = <span class="k">await</span> consultarPrazo(cep);
+      <span class="k">await</span> salvarUmaVez(pedidoId, prazo);
+    } <span class="k">catch</span> {
+      <span class="c">// Só a mensagem que falhou volta para a fila.</span>
+      falhas.push({ itemIdentifier: mensagem.messageId });
+    }
+  }
 
-            <a href="https://www.linkedin.com/in/pedro-alves-b69697190/"><i class="fab fa-linkedin icones"></i></a>
-            <a href="https://github.com/PedroaLuz?tab=repositories"><i class="fab fa-github icones"></i></a>
-            <a href="https://www.instagram.com/pedro_aluz/"><i class="fab fa-instagram icones"></i></a>
-            <a href="https://www.facebook.com/pedro.alves.5264382"><i class="fab fa-facebook icones"></i></a>
-           
-            <br><br>
-          
-            
+  <span class="k">return</span> { batchItemFailures: falhas };
+}</code></pre>
+</div>
+<div class="arquivo" role="tabpanel" id="arq-repositorio" aria-labelledby="aba-repositorio">
+<div class="nota"><h3>Repetir não duplica</h3><p class="apoio">A fila pode entregar a mesma mensagem duas vezes. A condição na gravação faz a segunda não ter efeito.</p></div>
+<pre tabindex="0" aria-label="repositorio.ts"><code><span class="k">import</span> { ConditionalCheckFailedException, DynamoDBClient } <span class="k">from</span> <span class="s">"@aws-sdk/client-dynamodb"</span>;
+<span class="k">import</span> { DynamoDBDocumentClient, PutCommand } <span class="k">from</span> <span class="s">"@aws-sdk/lib-dynamodb"</span>;
 
-        </div>
-    </section>
-   
-    <div class="album py-5 bg-light" id="projeto">
-        <div class="container">
-            <br><br>
-            <h2 class=" tituloPreto jumbotron-heading text-center" >Projetos</h2>
-          <div class="row">
+<span class="k">const</span> banco = DynamoDBDocumentClient.<span class="k">from</span>(<span class="k">new</span> DynamoDBClient({}));
 
+<span class="k">export</span> <span class="k">async</span> <span class="k">function</span> salvarUmaVez(pedidoId: string, prazo: string) {
+  <span class="k">try</span> {
+    <span class="k">await</span> banco.send(<span class="k">new</span> PutCommand({
+      TableName: process.env.TABELA,
+      Item: { pedidoId, prazo },
+      <span class="c">// Se a mesma mensagem chegar duas vezes, a segunda não grava de novo.</span>
+      ConditionExpression: <span class="s">"attribute_not_exists(pedidoId)"</span>,
+    }));
+  } <span class="k">catch</span> (erro) {
+    <span class="k">if</span> (!(erro <span class="k">instanceof</span> ConditionalCheckFailedException)) <span class="k">throw</span> erro;
+  }
+}</code></pre>
+</div>
+<div class="arquivo" role="tabpanel" id="arq-teste" aria-labelledby="aba-teste">
+<div class="nota"><h3>O teste cobre a falha</h3><p class="apoio">O caso que importa é o ruim: a transportadora fora do ar no meio do lote. O teste garante que só essa mensagem volta para a fila.</p></div>
+<pre tabindex="0" aria-label="entrega.test.ts"><code><span class="k">import</span> <span class="k">type</span> { SQSEvent } <span class="k">from</span> <span class="s">"aws-lambda"</span>;
+<span class="k">import</span> { expect, test, vi } <span class="k">from</span> <span class="s">"vitest"</span>;
+<span class="k">import</span> { handler } <span class="k">from</span> <span class="s">"./entrega"</span>;
+<span class="k">import</span> { salvarUmaVez } <span class="k">from</span> <span class="s">"./repositorio"</span>;
+<span class="k">import</span> { consultarPrazo } <span class="k">from</span> <span class="s">"./transportadora"</span>;
 
-            <div class="col-md-6">
-              <div class="card mb-4 box-shadow">
-                <img class="card-img-top"  alt="Thumbnail [100%x225]" style="height: 225px; width: 100%; display: block;" src="img/projeto2.png" data-holder-rendered="true">
-                <div class="card-body">
-                  
-                    <p class="card-text">Um site feito com ReactJs onde você pode baixar um app de exercício fisico que foi orientado e desenvolvido por mim.</p>
-                    <ul>
-                        <li>React Js</li>
-                        <li>React Native</li>
-                    </ul>
+vi.mock(<span class="s">"./repositorio"</span>);
+vi.mock(<span class="s">"./transportadora"</span>);
 
-                  <div class="d-flex justify-content-between align-items-center">
-                    <div class="btn-group">
-                      <a href="https://bricks-of-para.vercel.app/" type="button" class="btn btn-sm btn-outline-success">Ver programa</a>
-                      <a href="https://github.com/pedroaaluz/SiteFamilyinMovement" type="button" class="btn btn-sm btn-outline-primary">Código</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div class="col-md-6">
-                <div class="card mb-4 box-shadow">
-                  <img class="card-img-top" data-src="holder.js/100px225?theme=thumb&amp;bg=55595c&amp;fg=eceeef&amp;text=Thumbnail" alt="Thumbnail [100%x225]" style="height: 225px; width: 100%; display: block;" src="img/projeto1.png" data-holder-rendered="true">
-                  <div class="card-body">
-                    
-                    <p class="card-text">Uma App para computadores que rodar um album com as sinopses de meus livros favoritos!</p>
-                    <ul>
-                      <li>React JS</li>
-                      <li>HTML</li>  
-                    </ul>
+<span class="k">const</span> mensagem = (messageId: string, pedidoId: string) =&gt;
+  ({ messageId, body: JSON.stringify({ pedidoId, cep: <span class="s">"67000-000"</span> }) });
 
+test(<span class="s">"devolve para a fila só a mensagem que falhou"</span>, <span class="k">async</span> () =&gt; {
+  vi.mocked(consultarPrazo)
+    .mockResolvedValueOnce(<span class="s">"hoje à tarde"</span>)
+    .mockRejectedValueOnce(<span class="k">new</span> Error(<span class="s">"transportadora fora do ar"</span>));
 
-                    <div class="d-flex justify-content-between align-items-center">
-                      <div class="btn-group">
-                        <a href="https://ibook-e98hltlmv.vercel.app/" type="button" class="btn btn-sm btn-outline-success">Ver programa</a>
-                        <a href="https://github.com/PedroaLuz/IBook" type="button" class="btn btn-sm btn-outline-primary">Código</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-            </div>
-          </div>
-        </div>
-    </div>
+  <span class="k">const</span> evento = { Records: [mensagem(<span class="s">"m1"</span>, <span class="s">"1042"</span>), mensagem(<span class="s">"m2"</span>, <span class="s">"1043"</span>)] };
+  <span class="k">const</span> resposta = <span class="k">await</span> handler(evento as SQSEvent);
 
-    
-    <!--Sobre mim-->
+  expect(resposta.batchItemFailures).toEqual([{ itemIdentifier: <span class="s">"m2"</span> }]);
+  expect(salvarUmaVez).toHaveBeenCalledExactlyOnceWith(<span class="s">"1042"</span>, <span class="s">"hoje à tarde"</span>);
+});</code></pre>
+</div>
+<div class="arquivo" role="tabpanel" id="arq-infra" aria-labelledby="aba-infra">
+<div class="nota"><h3>A infraestrutura fica junto do código</h3><p class="apoio">A fila, a tabela e a permissão mínima estão no mesmo repositório. Depois de três tentativas, a mensagem vai para uma fila de análise.</p></div>
+<pre tabindex="0" aria-label="serverless.yml"><code><span class="k">provider</span>:
+  <span class="k">iam</span>:
+    <span class="k">role</span>:
+      <span class="k">statements</span>:
+        - <span class="k">Effect</span>: <span class="s">Allow</span>
+          <span class="k">Action</span>: <span class="s">dynamodb:PutItem</span>
+          <span class="k">Resource</span>: !GetAtt <span class="s">Entregas.Arn</span>
 
+<span class="k">functions</span>:
+  <span class="k">entrega</span>:
+    <span class="k">handler</span>: <span class="s">src/entrega.handler</span>
+    <span class="k">environment</span>:
+      <span class="k">TABELA</span>: !Ref <span class="s">Entregas</span>
+    <span class="k">events</span>:
+      - <span class="k">sqs</span>:
+          <span class="k">arn</span>: !GetAtt <span class="s">FilaEntrega.Arn</span>
+          <span class="k">batchSize</span>: <span class="s">10</span>
+          <span class="k">functionResponseType</span>: <span class="s">ReportBatchItemFailures</span>
 
-    <section class="jumbotron text-center fundo" id="sobre-mim">
+<span class="k">resources</span>:
+  <span class="k">Resources</span>:
+    <span class="k">FilaEntrega</span>:
+      <span class="k">Type</span>: <span class="s">AWS::SQS::Queue</span>
+      <span class="k">Properties</span>:
+        <span class="k">VisibilityTimeout</span>: <span class="s">180</span>
+        <span class="c"># Depois de 3 tentativas, a mensagem vai para análise.</span>
+        <span class="k">RedrivePolicy</span>:
+          <span class="k">maxReceiveCount</span>: <span class="s">3</span>
+          <span class="k">deadLetterTargetArn</span>: !GetAtt <span class="s">FilaDeFalhas.Arn</span>
+    <span class="k">FilaDeFalhas</span>:
+      <span class="k">Type</span>: <span class="s">AWS::SQS::Queue</span>
+    <span class="k">Entregas</span>:
+      <span class="k">Type</span>: <span class="s">AWS::DynamoDB::Table</span>
+      <span class="k">Properties</span>:
+        <span class="k">BillingMode</span>: <span class="s">PAY_PER_REQUEST</span>
+        <span class="k">AttributeDefinitions</span>:
+          - {<span class="k"> AttributeName</span>: pedidoId,<span class="k"> AttributeType</span>: S }
+        <span class="k">KeySchema</span>:
+          - {<span class="k"> AttributeName</span>: pedidoId,<span class="k"> KeyType</span>: HASH }</code></pre>
+</div>
+</div>
+</div>
+</section>
 
-        <div class="container">
-            <h2 class="jumbotron-heading tituloBranco">
-                Sobre mim
-            </h2>
+<section class="faixa" id="uso" aria-labelledby="t-uso">
+<div class="miolo">
+<h2 id="t-uso">O que uso e para quê</h2>
+<dl class="uso"><div><dt>Serviços</dt><dd>Node.js, TypeScript, AWS Lambda, API Gateway</dd><dd class="onde">Funções acionadas por API, fila e evento</dd></div><div><dt>Eventos e fluxos</dt><dd>SQS, SNS, EventBridge, Step Functions</dd><dd class="onde">Processos em etapas, sem travar quem pediu</dd></div><div><dt>Bancos de dados</dt><dd>PostgreSQL, DynamoDB, RDS</dd><dd class="onde">Modelagem, índices e migração entre bases</dd></div><div><dt>Dados para análise</dt><dd>AWS Glue, Athena, QuickSight</dd><dd class="onde">Consulta aos dados do DynamoDB e painéis</dd></div><div><dt>Monitoramento</dt><dd>Grafana, com métricas em PostgreSQL</dd><dd class="onde">Ver o problema antes de quem usa</dd></div><div><dt>Infraestrutura e entrega</dt><dd>Serverless Framework, GitHub Actions, Bitbucket Pipelines, Docker</dd><dd class="onde">Infraestrutura no mesmo repositório do código</dd></div><div><dt>Testes</dt><dd>Jest, Vitest</dd><dd class="onde">O exemplo acima usa Vitest</dd></div><div><dt>Também conheço</dt><dd>Java, Spring Boot, NestJS, React, React Native, MySQL</dd></div></dl>
+</div>
+</section>
 
-            <p class="info-text">Estou fazendo graduação de bacharelado em engenharia da computação no CESUPA. Participei do GETA(Grupo de Estudo de Tecnologia Assertiva) , no qual tinha como função o desenvolvimento Web. Tenho muito conhecimento em HTML5, JavaScript e React. Sou uma pessoa educada, responsável e criativa, sempre tento compartilhar meus conhecimentos com meus colegas de trabalho, como também tento aprender com os mesmos.</p>
-        </div>
+<section class="faixa trajetoria" id="trajetoria" aria-labelledby="t-traj">
+<div class="miolo dupla">
+<div class="sobre">
+<h2 id="t-traj">De estagiário a líder técnico interino</h2>
+<img src="img/pedro.jpg" width="198" height="264" loading="lazy" alt="Pedro, de óculos redondos e barba, tomando um café gelado.">
+<p>Sou de Ananindeua, no Pará, terra de rios e ilhas, e trabalho de forma remota. Daí o mapa do começo.</p>
+<p>Também já orientei desenvolvedores juniores nas tarefas e nas regras de negócio.</p>
+<p class="apoio">Português nativo e inglês intermediário. As empresas por onde passei estão no <a href="https://www.linkedin.com/in/pedro-luz-b69697190">meu LinkedIn</a>.</p>
+</div>
+<ol class="linha">
+<li><h3>Desenvolvedor Backend Pleno</h3><p class="apoio">Maio de 2025 até hoje</p><p>Liderei tecnicamente a migração de versão de um sistema em produção e fui líder técnico interino por um mês.</p></li>
+<li><h3>Desenvolvedor Backend</h3><p class="apoio">Abril de 2023 a maio de 2025, com promoção a pleno em março de 2025</p><p>Liderei a criação de painéis de monitoramento no Grafana. Com eles, o suporte passou a ver o problema antes do cliente.</p></li>
+<li><h3>Estágio em desenvolvimento</h3><p class="apoio">Abril de 2021 a abril de 2023</p><p>Integração entre microsserviços, suporte a outros desenvolvedores e contato com clientes.</p></li>
+<li><h3>Engenharia da Computação, CESUPA</h3><p class="apoio">2020 a 2024</p><p>Meus primeiros projetos públicos são dessa época: <a href="https://github.com/pedroaaluz/SiteFamilyinMovement">Family in Movement</a>, site de um app de exercícios, e <a href="https://github.com/pedroaaluz/IBook">IBook</a>, um álbum de sinopses. Os dois em React.</p></li>
+</ol>
+</div>
+</section>
 
-    </section>
-    
-    <!--Contato-->
-    <section class="jumbotron-heading  contato" id="contato">
-        <div class="container">
-            <h3 class="text-center ">Disponível para oportunidades</h3>
-            <div class="row">
-
-              <div class="col-sm-4"> 
-                
-                <ul class="info">
-                  <h4>Contato:</h4>
-                  <br>
-                  <li><p><a href="#" class="email"><i class="fas fa-envelope "></i> : pedroaluz137@gmail.com</a></p></li>
-                  <li><p><a href="https://www.linkedin.com/in/pedro-alves-b69697190/" class="email"><i class="fab fa-linkedin"></i> : Pedro Alves</a></p></li>
-                  <li><p><a href="https://github.com/PedroaLuz?tab=repositories" class="email"><i class="fab fa-github"></i> : Pedro Alves</a></p></li>
-                  <li><p class="email"><i class="fas fa-phone-volume "></i>: 98883-4525</p></li>
-                  
-                </ul>
-                
-              </div>         
-              <div class="col-sm-8"><img src="img/foto4.gif" class="gif"></div>
-            </div>
-
-        </div>
-    </section>
-
-    <!--Footer-->
-    <footer class="text-center fundo">
-        <p>Copyright && Pedro Luz</p>
-    </footer>
-
+<section class="faixa contato" id="contato" aria-labelledby="t-contato">
+<div class="miolo">
+<div class="topo"><h2 id="t-contato">Fale comigo</h2>
+<p>O melhor caminho é o e-mail. Também respondo pelo LinkedIn.</p>
+<p class="email">pedroaluz137@gmail.com</p></div>
+<div class="acoes">
+<a class="botao" href="mailto:pedroaluz137@gmail.com">Escrever e-mail</a>
+<button class="botao" id="copiar" type="button" hidden>Copiar endereço</button>
+<a href="https://www.linkedin.com/in/pedro-luz-b69697190">LinkedIn</a>
+<a href="https://github.com/pedroaaluz">GitHub</a>
+<span id="copiado" role="status"></span>
+</div>
+</div>
+</section>
+</main>
+<script src="main.js" defer></script>
 </body>
 </html>
